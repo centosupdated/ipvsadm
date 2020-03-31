@@ -1,7 +1,7 @@
 Name: ipvsadm
 Summary: Utility to administer the Linux Virtual Server
 Version: 1.27
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: GPLv2+
 Group: Applications/System
 URL: https://kernel.org/pub/linux/utils/kernel/ipvsadm/
@@ -12,6 +12,7 @@ Source2: ipvsadm-config
 
 Patch0: ipvsadm-show-backup-daemon.patch
 Patch1: ipvsadm-fix-compile-warnings.patch
+Patch2: ipvsadm-catch-netlink-errno.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 Buildrequires: libnl3-devel
@@ -42,6 +43,7 @@ services. Supported Features include:
 %setup -q
 %patch0 -p1
 %patch1 -p0
+%patch2 -p1
 
 %build
 # Don't use _smp_mflags as it makes the build fail (1.2.4)
@@ -97,6 +99,9 @@ CFLAGS="%{optflags}" make
 
 
 %changelog
+* Tue Aug 20 2019 Ryan O'Hara <rohara@redhat.com> - 1.27-8
+- Catch the orignal errno from netlink answer (#1696123)
+
 * Tue Sep 30 2014 Ryan O'Hara <rohara@redhat.com> - 1.27-7
 - Improve package description (#1067144)
 
