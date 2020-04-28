@@ -1,7 +1,7 @@
 Name: ipvsadm
 Summary: Utility to administer the Linux Virtual Server
-Version: 1.29
-Release: 8%{?dist}
+Version: 1.31
+Release: 1%{?dist}
 License: GPLv2+
 URL: https://kernel.org/pub/linux/utils/kernel/ipvsadm/
 
@@ -9,8 +9,6 @@ Source0: https://kernel.org/pub/linux/utils/kernel/ipvsadm/%{name}-%{version}.ta
 Source1: ipvsadm.service
 Source2: ipvsadm-config
 
-Patch1: 0001-ipvsadm-catch-the-original-errno-from-netlink-answer.patch
-Patch2: 0002-libipvs-discrepancy-with-libnl-genlmsg_put.patch
 Patch3: 0003-ipvsadm-use-CFLAGS-and-LDFLAGS-environment-variables.patch
 
 BuildRequires: gcc
@@ -38,8 +36,6 @@ services. Supported Features include:
 
 %prep
 %setup -q
-%patch1 -p1
-%patch2 -p1
 %patch3 -p1
 
 %build
@@ -77,6 +73,15 @@ services. Supported Features include:
 %{_mandir}/man8/%{name}-save.8*
 
 %changelog
+* Mon Jan 06 2020 Ryan O'Hara <rohara@redhat.com> - 1.31-1
+- Update to 1.31 (#1777995)
+
+* Tue Dec 03 2019 Ryan O'Hara <rohara@redhat.com> - 1.30-1
+- Update to 1.30 (#1777995)
+
+* Mon Oct 21 2019 Ryan O'Hara <rohara@redhat.com> - 1.29-9
+- Add gating tests (#1682107)
+
 * Tue Feb 27 2018 Ryan O'Hara <rohara@redhat.com> - 1.29-8
 - Use CFLAGS and LDFLAGS environment variables (#1543790)
 
