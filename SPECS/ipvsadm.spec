@@ -1,6 +1,6 @@
 Name: ipvsadm
 Summary: Utility to administer the Linux Virtual Server
-Version: 1.30
+Version: 1.31
 Release: 1%{?dist}
 License: GPLv2+
 URL: https://kernel.org/pub/linux/utils/kernel/ipvsadm/
@@ -73,6 +73,9 @@ services. Supported Features include:
 %{_mandir}/man8/%{name}-save.8*
 
 %changelog
+* Mon Jan 06 2020 Ryan O'Hara <rohara@redhat.com> - 1.31-1
+- Update to 1.31 (#1777995)
+
 * Tue Dec 03 2019 Ryan O'Hara <rohara@redhat.com> - 1.30-1
 - Update to 1.30 (#1777995)
 
