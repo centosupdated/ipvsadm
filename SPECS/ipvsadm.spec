@@ -1,7 +1,7 @@
 Name: ipvsadm
 Summary: Utility to administer the Linux Virtual Server
 Version: 1.31
-Release: 8%{?dist}
+Release: 6%{?dist}
 License: GPLv2+
 URL: https://kernel.org/pub/linux/utils/kernel/ipvsadm/
 
@@ -73,12 +73,6 @@ services. Supported Features include:
 %{_mandir}/man8/%{name}-save.8*
 
 %changelog
-* Tue Aug 17 2021 Ryan O'Hara <rohara@redhat.com> - 1.31-8
-- Ignore badfuncs error in rpminspect (#1994617)
-
-* Tue Aug 17 2021 Ryan O'Hara <rohara@redhat.com> - 1.31-7
-- Add gating tests (#1994617)
-
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.31-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
